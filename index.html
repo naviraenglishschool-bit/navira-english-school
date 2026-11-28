@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>Navira English School</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="login-page">
+      <section class="login-shell" aria-label="School administration login">
+        <header class="login-brand">
+          <img class="logo" src="navira-school-logo.jpeg" alt="Navira English School logo" />
+          <h1>Navira English School</h1>
+          <p>Gariya Balua (Purnea) • Smart RFID Gate &amp; Admin Portal</p>
+        </header>
+
+        <form class="login-card" id="login-form" novalidate>
+          <h2>Sign In</h2>
+          <p>Enter your credentials to access the administration portal.</p>
+
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="name@school.edu" autocomplete="username" />
+
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" />
+            <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert"></p>
+          <button class="sign-in" type="submit">Sign In Securely</button>
+          <button class="kiosk-button" id="kiosk-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 9h8M8 13h5M16 13h1"/></svg>
+            Open Gate Tablet Kiosk
+          </button>
+        </form>
+      </section>
+    </main>
+
+    <main class="kiosk-page" id="kiosk-page" hidden>
+      <header class="kiosk-header">
+        <button class="back-button" id="back-button" type="button" aria-label="Return to sign in">←</button>
+        <img src="navira-school-logo.jpeg" alt="" />
+        <div>
+          <strong>Navira English School</strong>
+          <span>Gate Tablet Kiosk</span>
+        </div>
+      </header>
+      <section class="kiosk-content">
+        <div class="clock" id="clock">12:00:00</div>
+        <div class="kiosk-orb" role="button" tabindex="0" aria-label="RFID scan area">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M14 10c-8 8-8 16 0 24M20 7c-10 10-10 20 0 30M26 10c-8 8-8 16 0 24M32 7c-10 10-10 20 0 30"/></svg>
+          <strong>RFID</strong>
+          <span>READY</span>
+        </div>
+        <h2>Ready to scan RFID card</h2>
+        <p>Place the card near the reader or enter the Card UID manually.</p>
+        <div class="manual-entry">
+          <input id="card-uid" type="text" placeholder="Enter Card UID" aria-label="Card UID" />
+          <button id="scan-button" type="button">Scan</button>
+        </div>
+        <p class="scan-result" id="scan-result" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
